@@ -1,0 +1,19 @@
+{
+  "name": "Ryan 每日打卡",
+  "short_name": "每日打卡",
+  "description": "每日任务打卡、每日复盘和明日计划。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fb",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

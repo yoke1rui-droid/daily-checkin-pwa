@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="每日打卡" />
+  <title>Ryan 每日打卡</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="page page-active" id="checkinPage" aria-label="每日打卡">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">每日打卡</p>
+          <h1>Ryan 每日打卡</h1>
+          <div class="date" id="todayDate"></div>
+          <div class="date template-date" id="templateNameText">今日模板：工作日</div>
+        </div>
+
+        <div class="now-card">
+          <div class="now-label">当前应该做什么</div>
+          <div class="now-task" id="currentTaskText">正在计算...</div>
+          <div class="game-note" id="gameDayNote" hidden>今天是游戏奖励日，完成核心任务后可以玩1.5小时。</div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span class="progress-label">今日完成率</span>
+            <span class="progress-value" id="progressText">0/0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="motivation-text" id="motivationText">今天从第一步开始。</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-title">今日状态</div>
+            <div class="stat-value" id="todayStatus">未完成</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">当前连续</div>
+            <div class="stat-value" id="currentStreak">0天</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">历史最长</div>
+            <div class="stat-value" id="bestStreak">0天</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-title">今日设置</div>
+        <div class="button-row">
+          <button class="button soft-button" type="button" id="toggleRestDayButton">今日设为休息日</button>
+          <button class="button soft-button" type="button" id="toggleGameDayButton">标记游戏日</button>
+        </div>
+        <p class="tip" id="dayModeTip">工作日、周六、周日会自动切换任务模板。</p>
+      </section>
+
+      <div id="taskContainer"></div>
+
+      <section class="section">
+        <div class="section-title">最近7天记录</div>
+        <div id="historyList"></div>
+        <p class="tip">核心任务全部完成，才算当天打卡成功。中间断一天，连续天数会重新开始。</p>
+
+        <div class="button-row">
+          <button class="button danger-button" type="button" id="resetTodayButton">重置今天</button>
+          <button class="button soft-button" type="button" id="refreshCheckinButton">刷新状态</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="reviewPage" aria-label="每日复盘">
+      <header class="hero review-hero">
+        <div>
+          <p class="eyebrow">每日复盘</p>
+          <h1>今天发生了什么</h1>
+          <div class="date" id="reviewDateText"></div>
+        </div>
+      </header>
+
+      <form id="reviewForm" autocomplete="off">
+        <section class="section">
+          <div class="section-title">时间节点复盘</div>
+          <div class="form-grid" id="timeReviewFields"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">今日成长记录</div>
+          <div class="form-grid" id="growthReviewFields"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">今日情绪和状态</div>
+          <div class="form-grid" id="stateReviewFields"></div>
+        </section>
+
+        <section class="section">
+          <label class="field">
+            <span>其他想记录的内容</span>
+            <textarea id="reviewOtherNotes" rows="7" placeholder="写下今天的感受、细节、灵感或提醒。"></textarea>
+          </label>
+
+          <p class="empty-note" id="reviewEmptyNote" hidden>暂无记录</p>
+
+          <div class="button-row">
+            <button class="button primary-button" type="submit">保存复盘</button>
+            <button class="button danger-button" type="button" id="clearTodayReviewButton">清空今天复盘</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="section">
+        <div class="section-title">最近7天复盘</div>
+        <div id="reviewHistoryList"></div>
+      </section>
+    </section>
+
+    <section class="page" id="tomorrowPlanPage" aria-label="明日计划">
+      <header class="hero plan-hero">
+        <div>
+          <p class="eyebrow">明日计划</p>
+          <h1>把明天安排清楚</h1>
+          <div class="date" id="planDateText"></div>
+        </div>
+      </header>
+
+      <form id="planForm" autocomplete="off">
+        <section class="section">
+          <div class="section-title">明天最重要的3件事</div>
+          <div class="form-grid" id="topPlanFields"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">明天学习计划</div>
+          <div class="form-grid" id="studyPlanFields"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">明天生活计划</div>
+          <div class="form-grid" id="lifePlanFields"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">明天工作重点</div>
+          <div class="form-grid" id="workPlanFields"></div>
+        </section>
+
+        <section class="section">
+          <label class="field">
+            <span>明天其他安排</span>
+            <textarea id="planOtherNotes" rows="7" placeholder="其他提醒、临时安排或需要提前准备的事情。"></textarea>
+          </label>
+
+          <p class="empty-note" id="planEmptyNote" hidden>暂无记录</p>
+
+          <div class="button-row">
+            <button class="button primary-button" type="submit">保存计划</button>
+            <button class="button danger-button" type="button" id="clearTodayPlanButton">清空今天计划</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="section">
+        <div class="section-title">最近7天明日计划</div>
+        <div id="planHistoryList"></div>
+      </section>
+    </section>
+
+    <section class="page" id="calendarPage" aria-label="日历">
+      <header class="hero calendar-hero">
+        <div>
+          <p class="eyebrow">习惯日历</p>
+          <h1>本月记录</h1>
+          <div class="date">查看打卡、复盘和计划状态</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="calendar-header">
+          <button class="icon-button" type="button" id="previousMonthButton" aria-label="上个月">‹</button>
+          <div class="calendar-month" id="calendarMonthText"></div>
+          <button class="icon-button" type="button" id="nextMonthButton" aria-label="下个月">›</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>日</span>
+          <span>一</span>
+          <span>二</span>
+          <span>三</span>
+          <span>四</span>
+          <span>五</span>
+          <span>六</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="calendar-legend">
+          <span><i class="legend-dot success-dot"></i>成功</span>
+          <span><i class="legend-dot rest-dot"></i>休息</span>
+          <span><i class="legend-dot game-dot"></i>游戏</span>
+          <span>✎ 复盘</span>
+          <span>□ 计划</span>
+        </div>
+      </section>
+
+      <section class="section calendar-detail-card">
+        <div class="section-title">当天详情</div>
+        <div id="calendarDetail"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">数据备份</div>
+        <p class="tip">当前数据保存在本机浏览器中。更换手机、清理浏览器数据或更换浏览器可能导致记录丢失。建议每周导出一次备份。</p>
+        <div class="settings-actions">
+          <button class="button primary-button" type="button" id="exportBackupButton">导出备份</button>
+          <button class="button soft-button" type="button" id="importBackupButton">导入备份</button>
+          <input id="backupFileInput" type="file" accept="application/json,.json" hidden />
+        </div>
+        <button class="button danger-button full-button" type="button" id="clearAllDataButton">清空全部数据</button>
+      </section>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="底部导航">
+    <button class="nav-button nav-active" type="button" data-page="checkinPage">
+      <span class="nav-icon">✓</span>
+      <span>打卡</span>
+    </button>
+    <button class="nav-button" type="button" data-page="reviewPage">
+      <span class="nav-icon">✎</span>
+      <span>复盘</span>
+    </button>
+    <button class="nav-button" type="button" data-page="tomorrowPlanPage">
+      <span class="nav-icon">□</span>
+      <span>计划</span>
+    </button>
+    <button class="nav-button" type="button" data-page="calendarPage">
+      <span class="nav-icon">▦</span>
+      <span>日历</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
